@@ -42,4 +42,12 @@ public class BuoyancyEffector : MonoBehaviour
             c.attachedRigidbody.linearDamping = 0;
         }
     }
+    public void setBuoyancy(float fB)
+    {
+        buoyancy = fB;
+    }
+    public void setDamping(float fD)
+    {
+        damping = fD;
+    }
 }
