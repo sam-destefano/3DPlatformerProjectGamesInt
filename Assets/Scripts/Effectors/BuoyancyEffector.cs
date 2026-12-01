@@ -16,11 +16,13 @@ public class BuoyancyEffector : MonoBehaviour
 
     void OnTriggerEnter(Collider c)
     {
+        if (c.attachedRigidbody == null) return;
         dampingMap.Add(c,c.attachedRigidbody.linearDamping);
     }
 
     void OnTriggerStay(Collider c)
     {
+        if (c.attachedRigidbody == null) return;
         // calculate buoyancy (upwards force) and drag:
         float bottom=c.transform.position.y-c.bounds.extents.y;
         float surface=transform.position.y+collider.bounds.extents.y;
@@ -32,7 +34,8 @@ public class BuoyancyEffector : MonoBehaviour
 
     void OnTriggerExit(Collider c)
     {
-        if(dampingMap.TryGetValue(c,out float oldDamp))
+        if (c.attachedRigidbody == null) return;
+        if (dampingMap.TryGetValue(c,out float oldDamp))
         {
             c.attachedRigidbody.linearDamping = oldDamp;
             dampingMap.Remove(c);

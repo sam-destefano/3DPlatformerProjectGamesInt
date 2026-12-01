@@ -8,6 +8,8 @@ using System.Collections.Generic;
 public class PlayerController : MonoBehaviour
 {
     public static PlayerController instance;
+    [Tooltip("Whether or not the stage is 2D.")]
+    public bool is2D = false;
 
     [Space]
     [Header("Movement")]

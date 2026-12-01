@@ -127,7 +127,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d148bc9ad90de4f56a1188734a4fd8c5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  buoyancy: 64
+  buoyancy: 8
   damping: 4
 --- !u!114 &598666374458824877
 MonoBehaviour:
